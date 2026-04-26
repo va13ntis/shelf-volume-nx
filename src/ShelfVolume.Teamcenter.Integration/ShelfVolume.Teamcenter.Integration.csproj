@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ShelfVolume.Teamcenter</RootNamespace>
+    <AssemblyName>ShelfVolume.Teamcenter.Integration</AssemblyName>
+    <Description>Teamcenter 12 SOA (four-tier) and Rich Client (ClientX) helpers to download native files for ShelfVolume.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ShelfVolume.Teamcenter.Abstractions\ShelfVolume.Teamcenter.Abstractions.csproj" />
+  </ItemGroup>
+
+  <!-- Set TEAMCENTER_SOA_NET_LIBS to the folder containing your soa_client .NET assemblies (see Siemens HelloTeamcenter). -->
+  <PropertyGroup>
+    <TcLib>$(TEAMCENTER_SOA_NET_LIBS)</TcLib>
+    <TcModernClient Condition="'$(TcLib)' != '' And Exists('$(TcLib)\Teamcenter.Soa.Client.dll')">true</TcModernClient>
+    <TcLegacyClient Condition="'$(TcLib)' != '' And Exists('$(TcLib)\TcSoaClient.dll')">true</TcLegacyClient>
+    <TcSdkPresent Condition="'$(TcModernClient)' == 'true' Or '$(TcLegacyClient)' == 'true'">true</TcSdkPresent>
+    <TcClientXPresent Condition="'$(TcLib)' != '' And Exists('$(TcLib)\Teamcenter.ClientX.dll')">true</TcClientXPresent>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TcSdkPresent)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEAMCENTER_SDK</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TcClientXPresent)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEAMCENTER_CLIENTX</DefineConstants>
+  </PropertyGroup>
+
+  <Choose>
+    <When Condition="'$(TcModernClient)' == 'true'">
+      <ItemGroup>
+        <Reference Include="Teamcenter.Soa.Client" Condition="Exists('$(TcLib)\Teamcenter.Soa.Client.dll')"><HintPath>$(TcLib)\Teamcenter.Soa.Client.dll</HintPath></Reference>
+        <Reference Include="Teamcenter.Soa.Common" Condition="Exists('$(TcLib)\Teamcenter.Soa.Common.dll')"><HintPath>$(TcLib)\Teamcenter.Soa.Common.dll</HintPath></Reference>
+        <Reference Include="Teamcenter.Soa.StrongModel" Condition="Exists('$(TcLib)\Teamcenter.Soa.StrongModel.dll')"><HintPath>$(TcLib)\Teamcenter.Soa.StrongModel.dll</HintPath></Reference>
+        <Reference Include="Teamcenter.Services.Strong.Core" Condition="Exists('$(TcLib)\Teamcenter.Services.Strong.Core.dll')"><HintPath>$(TcLib)\Teamcenter.Services.Strong.Core.dll</HintPath></Reference>
+        <Reference Include="Teamcenter.Services.Strong.Query" Condition="Exists('$(TcLib)\Teamcenter.Services.Strong.Query.dll')"><HintPath>$(TcLib)\Teamcenter.Services.Strong.Query.dll</HintPath></Reference>
+        <Reference Include="TcServerNetBinding" Condition="Exists('$(TcLib)\TcServerNetBinding.dll')"><HintPath>$(TcLib)\TcServerNetBinding.dll</HintPath></Reference>
+        <Reference Include="TcServerNetBindingInterface" Condition="Exists('$(TcLib)\TcServerNetBindingInterface.dll')"><HintPath>$(TcLib)\TcServerNetBindingInterface.dll</HintPath></Reference>
+      </ItemGroup>
+    </When>
+    <When Condition="'$(TcLegacyClient)' == 'true'">
+      <ItemGroup>
+        <Reference Include="TcSoaClient"><HintPath>$(TcLib)\TcSoaClient.dll</HintPath></Reference>
+        <Reference Include="TcSoaCommon"><HintPath>$(TcLib)\TcSoaCommon.dll</HintPath></Reference>
+        <Reference Include="TcSoaCoreStrong"><HintPath>$(TcLib)\TcSoaCoreStrong.dll</HintPath></Reference>
+        <Reference Include="TcSoaCoreTypes"><HintPath>$(TcLib)\TcSoaCoreTypes.dll</HintPath></Reference>
+        <Reference Include="TcSoaQueryStrong"><HintPath>$(TcLib)\TcSoaQueryStrong.dll</HintPath></Reference>
+        <Reference Include="TcSoaQueryTypes"><HintPath>$(TcLib)\TcSoaQueryTypes.dll</HintPath></Reference>
+        <Reference Include="TcSoaStrongModel"><HintPath>$(TcLib)\TcSoaStrongModel.dll</HintPath></Reference>
+        <Reference Include="TcServerNetBinding"><HintPath>$(TcLib)\TcServerNetBinding.dll</HintPath></Reference>
+        <Reference Include="TcServerNetBindingInterface"><HintPath>$(TcLib)\TcServerNetBindingInterface.dll</HintPath></Reference>
+      </ItemGroup>
+    </When>
+  </Choose>
+
+  <ItemGroup Condition="'$(TcClientXPresent)' == 'true'">
+    <Reference Include="Teamcenter.ClientX"><HintPath>$(TcLib)\Teamcenter.ClientX.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

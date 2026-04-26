@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ShelfVolume.Teamcenter</RootNamespace>
+    <AssemblyName>ShelfVolume.Teamcenter.Abstractions</AssemblyName>
+    <Description>DTOs and options for Teamcenter → native file resolution (SOA and Rich Client).</Description>
+  </PropertyGroup>
+</Project>
